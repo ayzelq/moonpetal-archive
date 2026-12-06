@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>★ Moonpetal Archive ★ ໒꒱⋆.˚</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #1b1931 0%, #312c51 50%, #48426d 100%);
+      --card-bg: rgba(255, 253, 250, 0.94);
+      --lavender-soft: #eae6ff;
+      --periwinkle: #9c92d8;
+      --gold-accent: #d4af37;
+      --text-dark: #2c2742;
+      --text-muted: #6b6388;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text-dark);
+      margin: 0;
+      padding: 30px 15px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* Two-Column Scrapbook Layout */
+    .wrapper {
+      max-width: 920px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .wrapper { grid-template-columns: 1fr; }
+    }
+
+    .box {
+      background: var(--card-bg);
+      border: 2px solid #d5ceff;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 8px 25px rgba(15, 12, 35, 0.35);
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .moon-badge {
+      font-size: 2.5rem;
+      background: var(--lavender-soft);
+      width: 75px;
+      height: 75px;
+      line-height: 75px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      border: 2px dashed var(--periwinkle);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      margin: 5px 0;
+      color: var(--text-dark);
+    }
+
+    .tagline {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .status-box {
+      background: var(--lavender-soft);
+      border-radius: 15px;
+      padding: 14px;
+      text-align: left;
+      font-size: 0.85rem;
+      border: 1px solid #d5ceff;
+    }
+
+    .status-box p { margin: 6px 0; }
+
+    .btn-request {
+      display: block;
+      background: #48426d;
+      color: #fffdfa;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      border: 1px solid var(--gold-accent);
+    }
+
+    .btn-request:hover {
+      background: #312c51;
+      transform: translateY(-2px);
+    }
+
+    /* Right Main Shelf */
+    .main-shelf {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .updates {
+      background: #f7f5ff;
+      border-left: 4px solid var(--periwinkle);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 0.88rem;
+    }
+
+    .updates-title {
+      font-weight: 700;
+      color: #48426d;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* Search & Filter Bar */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-bar {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 2px solid #d5ceff;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      background: #fff;
+    }
+
+    .search-bar:focus { border-color: var(--periwinkle); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--lavender-soft);
+      border: 1px solid #d5ceff;
+      padding: 7px 15px;
+      border-radius: 20px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--text-dark);
+      transition: 0.2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: #48426d;
+      color: #fff;
+    }
+
+    /* Archive Items Grid */
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .item-card {
+      background: #ffffff;
+      border: 1.5px solid #e2dcff;
+      border-radius: 16px;
+      padding: 16px;
+      text-decoration: none;
+      color: var(--text-dark);
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .item-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--periwinkle);
+      box-shadow: 0 5px 15px rgba(156, 146, 216, 0.25);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 10px;
+      background: var(--lavender-soft);
+      color: #48426d;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 5px;
+    }
+
+    .item-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="box">
+        <div class="moon-badge">🌙</div>
+        <h1>★ Moonpetal Archive ★</h1>
+        <p class="tagline">where every story finds its place ⋆.ೃ࿔*:･</p>
+        <p style="font-size: 0.85rem; color: #9c92d8;">⊹₊˚‧︵‿︵‧˚₊⊹</p>
+
+        <div class="status-box">
+          <strong>✨ current status</strong>
+          <p>🎬 <strong>watching:</strong> Howl's Moving Castle</p>
+          <p>📺 <strong>bingeing:</strong> Gilmore Girls</p>
+          <p>📓 <strong>reading:</strong> The Secret History</p>
+        </div>
+      </div>
+
+      <!-- Replace the # below with a Google Form or Strawpage link later! -->
+      <a href="#" class="btn-request" onclick="alert('Tip: Link your Google Form or Strawpage URL here so visitors can send requests!')">
+        💌 suggest a movie / book
+      </a>
+    </aside>
+
+    <!-- RIGHT MAIN CONTENT -->
+    <main class="main-shelf">
+      <!-- Updates Log -->
+      <div class="box updates">
+        <span class="updates-title">⋆.˚ ☾ updates & notices</span>
+        <div><strong>06.12.26:</strong> welcome to moonpetal archive!! starting my collection of favorite movies, shows, and books ✨</div>
+      </div>
+
+      <!-- Search & Category Tabs -->
+      <div class="box controls">
+        <input type="text" id="searchInput" class="search-bar" placeholder="🔍 search movies, shows, or books..." onkeyup="filterItems()">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="filterCategory('all', this)">✨ All</button>
+          <button class="tab-btn" onclick="filterCategory('movies', this)">🎬 Movies</button>
+          <button class="tab-btn" onclick="filterCategory('shows', this)">📺 Shows</button>
+          <button class="tab-btn" onclick="filterCategory('books', this)">📓 Books</button>
+        </div>
+      </div>
+
+      <!-- Archive Shelf (Add your own items by copying a card!) -->
+      <div class="archive-grid" id="archiveGrid">
+        
+        <a href="#" class="item-card" data-category="movies">
+          <div>
+            <span class="badge">🎬 Movie</span>
+            <h3 class="item-title">Spirited Away</h3>
+            <p class="item-note">comfort anime film • 2001</p>
+          </div>
+        </a>
+
+        <a href="#" class="item-card" data-category="shows">
+          <div>
+            <span class="badge">📺 Show</span>
+            <h3 class="item-title">Anne with an E</h3>
+            <p class="item-note">cozy drama • 3 seasons</p>
+          </div>
+        </a>
+
+        <a href="#" class="item-card" data-category="books">
+          <div>
+            <span class="badge">📓 Book</span>
+            <h3 class="item-title">The Bell Jar</h3>
+            <p class="item-note">classic fiction • Sylvia Plath</p>
+          </div>
+        </a>
+
+        <a href="#" class="item-card" data-category="movies">
+          <div>
+            <span class="badge">🎬 Movie</span>
+            <h3 class="item-title">Coraline</h3>
+            <p class="item-note">dark fantasy • 2009</p>
+          </div>
+        </a>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Tiny Script for Working Search & Category Filters -->
+  <script>
+    let currentCategory = 'all';
+
+    function filterCategory(category, btn) {
+      currentCategory = category;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterItems();
+    }
+
+    function filterItems() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.item-card');
+
+      cards.forEach(card => {
+        const title = card.querySelector('.item-title').innerText.toLowerCase();
+        const note = card.querySelector('.item-note').innerText.toLowerCase();
+        const category = card.getAttribute('data-category');
+
+        const matchesSearch = title.includes(query) || note.includes(query);
+        const matchesCategory = currentCategory === 'all' || category === currentCategory;
+
+        card.style.display = (matchesSearch && matchesCategory) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
