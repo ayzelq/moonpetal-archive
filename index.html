@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
   <title>★ Moonpetal Archive ★ ໒꒱⋆.˚</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #6e65b0 0%, #9c92d8 48%, #d7c9ff 100%);
-      --card-bg: rgba(255, 253, 255, 0.93);
-      --lavender-soft: #f1edff;
+      color-scheme: light only;
+      --bg-gradient: linear-gradient(135deg, #756bb8 0%, #a298de 50%, #dfd2ff 100%);
+      --card-bg: #fffdff;
+      --lavender-soft: #f2eeff;
       --periwinkle: #887cc9;
       --text-dark: #2f294a;
       --text-muted: #6e658f;
@@ -39,13 +41,13 @@
       z-index: 0;
       background-image: 
         radial-gradient(2px 2px at 15% 25%, #ffffff, transparent),
-        radial-gradient(2px 2px at 35% 75%, #fff8dc, transparent),
+        radial-gradient(2.5px 2.5px at 35% 75%, #fff8dc, transparent),
         radial-gradient(3px 3px at 65% 20%, #ffffff, transparent),
         radial-gradient(2px 2px at 85% 60%, #fff8dc, transparent),
         radial-gradient(2.5px 2.5px at 50% 45%, #ffffff, transparent),
         radial-gradient(2px 2px at 25% 85%, #ffffff, transparent),
         radial-gradient(2px 2px at 78% 15%, #fff8dc, transparent);
-      opacity: 0.85;
+      opacity: 0.9;
     }
 
     .wrapper {
@@ -64,12 +66,12 @@
     }
 
     .box {
-      background: var(--card-bg);
+      background-color: var(--card-bg) !important;
+      color: var(--text-dark) !important;
       border: 2px solid #e4ddff;
       border-radius: 24px;
       padding: 22px;
-      box-shadow: 0 10px 30px rgba(62, 52, 115, 0.18);
-      backdrop-filter: blur(6px);
+      box-shadow: 0 10px 30px rgba(62, 52, 115, 0.16);
     }
 
     /* Sticky Left Sidebar */
@@ -121,7 +123,7 @@
     }
 
     .status-box {
-      background: var(--lavender-soft);
+      background-color: var(--lavender-soft) !important;
       border-radius: 16px;
       padding: 14px;
       text-align: left;
@@ -134,7 +136,7 @@
     .btn-request {
       display: block;
       background: linear-gradient(135deg, #7a6ec2, #5f53a6);
-      color: #ffffff;
+      color: #ffffff !important;
       text-decoration: none;
       padding: 13px;
       border-radius: 16px;
@@ -158,7 +160,7 @@
     }
 
     .updates {
-      background: #faf8ff;
+      background-color: #faf8ff !important;
       border-left: 5px solid var(--periwinkle);
       border-radius: 16px;
       padding: 15px 18px;
@@ -186,8 +188,8 @@
       font-family: 'Quicksand', sans-serif;
       font-size: 0.95rem;
       outline: none;
-      background: #fff;
-      color: var(--text-dark);
+      background-color: #ffffff !important;
+      color: var(--text-dark) !important;
     }
 
     .search-bar:focus { border-color: var(--periwinkle); }
@@ -199,7 +201,7 @@
     }
 
     .tab-btn {
-      background: var(--lavender-soft);
+      background-color: var(--lavender-soft) !important;
       border: 1.5px solid #dcd3ff;
       padding: 7px 15px;
       border-radius: 20px;
@@ -207,13 +209,13 @@
       font-weight: 700;
       font-size: 0.84rem;
       cursor: pointer;
-      color: var(--text-dark);
+      color: var(--text-dark) !important;
       transition: 0.2s;
     }
 
     .tab-btn.active, .tab-btn:hover {
-      background: #6e62b5;
-      color: #fff;
+      background-color: #6e62b5 !important;
+      color: #ffffff !important;
       border-color: #6e62b5;
     }
 
@@ -225,16 +227,16 @@
     }
 
     .item-card {
-      background: #ffffff;
+      background-color: #ffffff !important;
       border: 1.5px solid #e4ddff;
       border-radius: 18px;
       overflow: hidden;
       text-decoration: none;
-      color: var(--text-dark);
+      color: var(--text-dark) !important;
       transition: 0.25s;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 4px 12px rgba(136, 124, 201, 0.1);
+      box-shadow: 0 4px 12px rgba(136, 124, 201, 0.12);
     }
 
     .item-card:hover {
@@ -284,8 +286,8 @@
       text-transform: uppercase;
       padding: 2px 8px;
       border-radius: 8px;
-      background: var(--lavender-soft);
-      color: #5f53a6;
+      background-color: var(--lavender-soft) !important;
+      color: #5f53a6 !important;
       width: fit-content;
     }
 
@@ -294,11 +296,12 @@
       font-size: 0.92rem;
       margin: 2px 0 0;
       line-height: 1.25;
+      color: var(--text-dark) !important;
     }
 
     .item-note {
       font-size: 0.78rem;
-      color: var(--text-muted);
+      color: var(--text-muted) !important;
       margin: 0;
     }
   </style>
@@ -326,8 +329,7 @@
         <div class="divider" style="margin-top: 14px;">˚.⋆꒰১ ♡ ໒꒱⋆.˚</div>
       </div>
 
-      <!-- PASTE YOUR GOOGLE FORM LINK INSIDE href="..." BELOW -->
-      <a href="https://google.com" target="_blank" class="btn-request">
+      <a href="https://forms.gle/B3pAW1BBPXaesCfB8" target="_blank" class="btn-request">
         💌 suggest a movie / show / book ✦
       </a>
     </aside>
@@ -360,5 +362,3 @@
       { type: 'movies', title: "The Perks of Being a Wallflower", note: "coming-of-age drama", url: "https://imdb.com" },
       { type: 'movies', title: "Clueless", note: "iconic 90s fashion", url: "https://imdb.com" },
       { type: 'movies', title: "The Princess Diaries", note: "royal comfort watch", url: "https://imdb.com" },
-      { type: 'movies', title: "Flipped", note: "sweet first love", url: "https://imdb.com" },
-      { type: 'movies', title: "Little Women", note: "cozy period drama", url: "https://imdb.com" },
