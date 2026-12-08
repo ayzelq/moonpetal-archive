@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light only">
 <title>★ Moonpetal Archive ★ ໒꒱⋆.˚</title>
-<link href="https://googleapis.com" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{background:linear-gradient(135deg,#756bb8 0%,#a298de 50%,#dfd2ff 100%) fixed;font-family:'Quicksand',sans-serif;color:#2f294a;margin:0;padding:30px 15px;display:flex;justify-content:center;min-height:100vh}
@@ -59,15 +59,15 @@ h1{font-family:'Playfair Display',serif;font-size:1.45rem;margin:5px 0}
   <main class="main">
     <div class="box upd">
       <strong style="color:#5f53a6;display:block;margin-bottom:6px">⋆.˚ ☾ updates &amp; notices ⋆.˚</strong>
-      <div><strong>06.12.26:</strong> welcome to moonpetal archive!! added 30 movies, 30 shows, and 30 books ✨</div>
+      <div><strong>06.12.26:</strong> welcome to moonpetal archive!! the first movies are here, shows and books coming soon ✨</div>
     </div>
     <div class="box">
-      <input type="text" id="q" class="search" placeholder="🔍 search 90 movies, shows, or books..." onkeyup="runFilter()">
+      <input type="text" id="q" class="search" placeholder="🔍 search movies, shows, or books..." oninput="runFilter()">
       <div class="tabs">
-        <button class="tab active" onclick="setCat('all',this)">✨ All (90)</button>
-        <button class="tab" onclick="setCat('movies',this)">🎬 Movies (30)</button>
-        <button class="tab" onclick="setCat('shows',this)">📺 Shows (30)</button>
-        <button class="tab" onclick="setCat('books',this)">📓 Books (30)</button>
+        <button class="tab active" onclick="setCat('all',this)">✨ All</button>
+        <button class="tab" onclick="setCat('movies',this)">🎬 Movies</button>
+        <button class="tab" onclick="setCat('shows',this)">📺 Shows</button>
+        <button class="tab" onclick="setCat('books',this)">📓 Books</button>
       </div>
     </div>
     <div class="grid" id="grid">
@@ -95,3 +95,37 @@ h1{font-family:'Playfair Display',serif;font-size:1.45rem;margin:5px 0}
       <div class="card" data-cat="movies"><div class="poster">🎬</div><div class="body"><span class="badge">🎬 Movie</span><h3 class="title">Pride &amp; Prejudice</h3><p class="note">period romance</p></div></div>
       <div class="card" data-cat="movies"><div class="poster">🎬</div><div class="body"><span class="badge">🎬 Movie</span><h3 class="title">The Half of It</h3><p class="note">sweet indie romance</p></div></div>
       <div class="card" data-cat="movies"><div class="poster">🎬</div><div class="body"><span class="badge">🎬 Movie</span><h3 class="title">A Cinderella Story</h3><p class="note">2000s fairytale</p></div></div>
+    </div>
+  </main>
+</div>
+<script>
+const cards = document.querySelectorAll('.card');
+let category = 'all';
+
+function runFilter() {
+  const words = document.getElementById('q').value.toLowerCase();
+  cards.forEach(card => {
+    const rightTab = category === 'all' || card.dataset.cat === category;
+    const matches = card.textContent.toLowerCase().includes(words);
+    card.style.display = rightTab && matches ? '' : 'none';
+  });
+}
+
+function setCat(name, button) {
+  category = name;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  button.classList.add('active');
+  runFilter();
+}
+
+// counts the cards for you, so the numbers are always right
+const count = name => document.querySelectorAll('.card[data-cat="' + name + '"]').length;
+const tabs = document.querySelectorAll('.tab');
+tabs[0].textContent = '✨ All (' + cards.length + ')';
+tabs[1].textContent = '🎬 Movies (' + count('movies') + ')';
+tabs[2].textContent = '📺 Shows (' + count('shows') + ')';
+tabs[3].textContent = '📓 Books (' + count('books') + ')';
+document.getElementById('q').placeholder = '🔍 search ' + cards.length + ' movies, shows, or books...';
+</script>
+</body>
+</html>
