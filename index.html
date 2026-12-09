@@ -92,9 +92,10 @@ const books = [
 
 const grid = document.getElementById('grid');
 function addCards(list, cat, icon, label) {
-  list.forEach(([title, note]) => {
-    // poster file name = title in lowercase, no spaces or symbols
-    const file = cat + '-' + title.toLowerCase().replace(/[^a-z0-9]/g, '') + '.png';
+  list.forEach(([title, note], i) => {
+    // movies use their number: 1.png, 2.png ... (same order as the list)
+    // shows and books use: shows-1.png, books-1.png ...
+    const file = cat === 'movies' ? (i + 1) + '.png' : cat + '-' + (i + 1) + '.png';
     grid.insertAdjacentHTML('beforeend',
       `<div class="card" data-cat="${cat}"><div class="poster">${icon}<img src="${file}" alt="" onerror="this.remove()"></div><div class="body"><span class="badge">${icon} ${label}</span><h3 class="title">${title}</h3><p class="note">${note}</p></div></div>`);
   });
